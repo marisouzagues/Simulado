@@ -1,0 +1,188 @@
+/* ==========================================
+   CONFIGURAÇÕES GLOBAIS E VARIÁVEIS
+   ========================================== */
+:root {
+    --primary-color: #4f46e5;
+    --primary-hover: #4338ca;
+    --bg-color: #f8fafc;
+    --card-bg: #ffffff;
+    --text-color: #1e293b;
+    --text-muted: #64748b;
+    --border-color: #cbd5e1;
+    --danger-color: #ef4444;
+    --danger-hover: #dc2626;
+    --radius: 8px;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.5;
+    padding: 2.5rem 1rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* ==========================================
+   TÍTULOS
+   ========================================== */
+h1 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-color);
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 0.25rem;
+}
+
+h1:first-of-type {
+    margin-top: 0;
+}
+
+/* ==========================================
+   FORMULÁRIOS DE CADASTRO E BUSCA
+   ========================================== */
+form[action="/responsavel"] {
+    background-color: var(--card-bg);
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid #e2e8f0;
+}
+
+form[action="/responsavel"] p {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.03em;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    font-size: 0.95rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    background-color: #fff;
+    color: var(--text-color);
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+/* ==========================================
+   BOTÕES
+   ========================================== */
+button[type="submit"] {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 0.65rem 1rem;
+    border: none;
+    border-radius: var(--radius);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    text-align: center;
+    margin-top: 0.5srem;
+}
+
+button[type="submit"]:hover {
+    background-color: var(--primary-hover);
+}
+
+/* ==========================================
+   TABELA E LINHAS DE ALTERAÇÃO
+   ========================================== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--card-bg);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    margin-top: 0.5rem;
+    border: 1px solid #e2e8f0;
+}
+
+th, td {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: middle;
+}
+
+th {
+    background-color: #f1f5f9;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+/* Como cada linha de registo é um <form> separado no teu HTML */
+tr form {
+    display: contents; /* Mantém o comportamento da tabela sem quebrar o HTML */
+}
+
+tr:hover {
+    background-color: #f8fafc;
+}
+
+/* Ajuste dos inputs dentro da tabela */
+td input[type="text"] {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.9rem;
+}
+
+/* Área de Botões/Ações na Tabela */
+td:last-child {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Botão Excluir (Link) */
+td a {
+    display: inline-block;
+    background-color: var(--danger-color);
+    color: white;
+    padding: 0.45rem 0.75rem;
+    border-radius: var(--radius);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+    transition: background-color 0.2s;
+}
+
+td a:hover {
+    background-color: var(--danger-hover);
+}
+
+/* Botão Alterar (Submit da tabela) */
+td button[type="submit"] {
+    margin-top: 0;
+    padding: 0.45rem 0.75rem;
+    font-size: 0.8rem;
+}

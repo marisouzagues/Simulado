@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
     <h1>CADASTRO RESPONSAVEL</h1>
@@ -13,6 +14,14 @@
         <p>CPF</p>
         <input type="text" name="cpf">
         <button type="submit">CADASTRAR</button>
+    </form>
+
+
+    <h1>BUSCAR RESPONSAVEL</h1>
+    <form action="/responsavel" method="get">
+        <p>buscar por nome</p>
+        <input type="text" name="busca">
+        <button type="submit">BUSCAR</button>
     </form>
 
     <H1>RESPONSAVEIS CADASTRADOS</H1>
@@ -25,21 +34,23 @@
         </tr>
 
         <tr>
-            <form action="/alterar" method="post">
+            {% for responsavel in responsaveis %}
+            <form action="/alterar_responsavel" method="post">
                 <td>
-                    <input type="text" value="1">
+                    <input type="text" name="idresponsavel" value="{{responsavel.get("idresponsavel")}}">
                 </td>
                 <td>
-                    <input type="text" value="111.111.111-11">
+                    <input type="text" name="cpf" value="{{responsavel.get("cpf")}}">
                 </td>
                 <td>
-                    <input type="text" value="Alex">
+                    <input type="text" name="nome" value="{{responsavel.get("nome")}}">
                 </td>
                 <td>
-                    <a href="/excluir">EXCLUIR</a>
+                    <a href="/excluir_responsavel/{{responsavel.get("idresponsavel")}}">EXCLUIR</a>
                     <button type="submit">ALTERAR</button>
                 </td>
             </form>
+            {%endfor%}
         </tr>
 
     </table>
